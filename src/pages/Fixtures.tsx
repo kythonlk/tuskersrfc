@@ -1,3 +1,4 @@
+import { includeClubResults } from '../data/clubResults';
 import { useEffect, useState } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 import { supabase, type Fixture } from '../lib/supabase';
@@ -19,11 +20,8 @@ export default function Fixtures() {
       }
 
       const { data } = await query;
-      console.log(data);
-
-      if (data) {
-        setFixtures(data);
-      }
+      const results = includeClubResults(data ?? []);
+      setFixtures(filter === 'all' ? results : results.filter(fixture => fixture.status === filter));
       setLoading(false);
     };
 
@@ -152,7 +150,7 @@ export default function Fixtures() {
                     <div className="flex justify-center gap-2 text-[#f5a623]">
                       <Calendar className="w-4 h-4" />
                       <span>
-                        {formatDate(fixture.match_date)} at {formatTime(fixture.match_date)}
+                        {fixture.date_label ?? `${formatDate(fixture.match_date)} at ${formatTime(fixture.match_date)}`}
                       </span>
                     </div>
 

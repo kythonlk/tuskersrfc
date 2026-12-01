@@ -33,6 +33,7 @@ export type Event = {
 };
 
 export type Fixture = {
+  date_label?: string;
   id: string;
   home_team: string;
   away_team: string;

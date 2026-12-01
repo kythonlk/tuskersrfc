@@ -1,3 +1,4 @@
+import { championshipResults } from '../data/clubResults';
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Calendar, MapPin, Trophy } from "lucide-react";
@@ -11,6 +12,12 @@ function SingleMatch() {
 
   useEffect(() => {
     async function loadMatch() {
+      const clubResult = championshipResults.find(result => result.id === id);
+      if (clubResult) {
+        setMatch(clubResult);
+        setLoading(false);
+        return;
+      }
       const { data, error } = await supabase
         .from("fixtures")
         .select("*")
@@ -91,11 +98,10 @@ function SingleMatch() {
             <div className="flex justify-center gap-2">
               <Calendar className="w-5 h-5" />
               <span>
-                {new Date(match.match_date).toLocaleDateString()} at{" "}
-                {new Date(match.match_date).toLocaleTimeString([], {
+                {match.date_label ?? `${new Date(match.match_date).toLocaleDateString()} at ${new Date(match.match_date).toLocaleTimeString([], {
                   hour: "2-digit",
                   minute: "2-digit"
-                })}
+                })}`}
               </span>
             </div>
 

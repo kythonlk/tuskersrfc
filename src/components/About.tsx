@@ -264,7 +264,7 @@ const FixtureCard = ({ match }: { match: any }) => {
       <div className="text-center text-white text-sm space-y-2 mb-8">
         <div className="flex justify-center gap-2 text-[#f5a623] items-center">
           <Calendar className="w-4 h-4" />
-          <span> {formatDate(match.match_date)} at {formatTime(match.match_date)} </span>
+          <span> {match.date_label ?? `${formatDate(match.match_date)} at ${formatTime(match.match_date)}`} </span>
         </div>
 
         <div className="flex justify-center gap-2 text-[#f5a623] items-center">

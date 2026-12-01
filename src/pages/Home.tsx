@@ -1,3 +1,4 @@
+import { includeClubResults } from '../data/clubResults';
 import { includeClubArticles } from '../data/clubNews';
 import { Calendar, Trophy, Users, Target, ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -27,7 +28,7 @@ export default function Home() {
         .limit(6);
 
       setLatestNews(includeClubArticles(newsData ?? []).slice(0, 4));
-      if (fixturesData) setUpcomingFixtures(fixturesData);
+      setUpcomingFixtures(includeClubResults(fixturesData ?? []).slice(0, 7));
     };
 
     fetchData();
