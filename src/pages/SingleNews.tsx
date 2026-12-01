@@ -1,3 +1,4 @@
+import { championshipArticle } from '../data/clubNews';
 
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -10,6 +11,11 @@ function SingleNews() {
 
   useEffect(() => {
     async function loadNews() {
+      if (id === championshipArticle.id) {
+        setNews(championshipArticle);
+        setLoading(false);
+        return;
+      }
       const { data, error } = await supabase
         .from("news")
         .select("*")

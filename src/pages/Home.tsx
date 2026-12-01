@@ -1,3 +1,4 @@
+import { includeClubArticles } from '../data/clubNews';
 import { Calendar, Trophy, Users, Target, ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { supabase, type News, type Fixture } from '../lib/supabase';
@@ -25,7 +26,7 @@ export default function Home() {
         .order('match_date', { ascending: false })
         .limit(6);
 
-      if (newsData) setLatestNews(newsData);
+      setLatestNews(includeClubArticles(newsData ?? []).slice(0, 4));
       if (fixturesData) setUpcomingFixtures(fixturesData);
     };
 

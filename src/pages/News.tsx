@@ -1,3 +1,4 @@
+import { includeClubArticles } from '../data/clubNews';
 import { useEffect, useState } from 'react';
 import { Calendar, User } from 'lucide-react';
 import { supabase, type News as NewsType } from '../lib/supabase';
@@ -15,9 +16,7 @@ export default function News() {
         .select('*')
         .order('published_date', { ascending: false });
 
-      if (data) {
-        setNews(data);
-      }
+      setNews(includeClubArticles(data ?? []));
       setLoading(false);
     };
 
