@@ -106,7 +106,7 @@ export default function About({ upcomingFixtures }: { upcomingFixtures: Fixture[
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-[30em] sm:h-96 object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full aspect-[4/5] object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1a1f4e] via-transparent to-transparent opacity-60"></div>
                 </div>
