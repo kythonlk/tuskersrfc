@@ -21,7 +21,7 @@ const partners: FooterSponsor[] = [
   { name: 'McGettigan’s', logo_url: Mcs, website_url: 'https://www.mcgettigans.com/' },
   { name: 'Noon', logo_url: '/images/sponsors/noon.webp', website_url: 'https://www.noon.com/' },
   { name: 'Mahraj Events', logo_url: '/images/sponsors/mahraj.webp', website_url: 'https://mahrajevents.com/' },
-  { name: 'Corporate Capture', logo_url: '/images/sponsors/corporate-capture.webp', website_url: null },
+  { name: 'Corporate Capture', logo_url: '/images/sponsors/corporate-capture.webp', website_url: 'https://www.instagram.com/ccfze.ae' },
 ];
 const sponsorKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
