@@ -8,65 +8,55 @@ import thambapanni from '../images/thambapanni.webp';
 import kibsons from '../images/kibsons.webp';
 import Gulf from '../images/gulf.jpeg';
 import Mcs from '../images/mcs.webp';
-import fazza from '../images/fazaa.webp'
-import rehab from '../images/rehab.jpeg';
-import noonLogo from '../images/noon.webp';
+import fazza from '../images/fazaa.webp';
+
+type FooterSponsor = Pick<Sponsor, 'name' | 'logo_url' | 'website_url'>;
+const partners: FooterSponsor[] = [
+  { name: 'Diddeniya', logo_url: diddeniya, website_url: 'https://diddeniya.com/' },
+  { name: 'Spiderplus', logo_url: spiderpluse, website_url: 'https://spiderplus.ae/' },
+  { name: 'Thambapanni', logo_url: thambapanni, website_url: 'https://thambapanni.com/' },
+  { name: 'Kibsons', logo_url: kibsons, website_url: 'https://kibsons.com/' },
+  { name: 'Fazaa', logo_url: fazza, website_url: 'https://fazaa.ae/' },
+  { name: 'Gulf Sports', logo_url: Gulf, website_url: 'https://gulfsportz.com/' },
+  { name: 'McGettigan’s', logo_url: Mcs, website_url: 'https://www.mcgettigans.com/' },
+  { name: 'Noon', logo_url: '/images/sponsors/noon.webp', website_url: 'https://www.noon.com/' },
+  { name: 'Mahraj Events', logo_url: '/images/sponsors/mahraj.webp', website_url: null },
+  { name: 'Corporate Capture', logo_url: '/images/sponsors/corporate-capture.webp', website_url: null },
+];
+const sponsorKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export default function Footer() {
-  const [sponsors, setSponsors] = useState<Sponsor[]>([]);
+  const [sponsors, setSponsors] = useState<FooterSponsor[]>(partners);
   const [current, setCurrent] = useState(0);
-
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % sponsors.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [sponsors.length]);
-
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-
   useEffect(() => {
-    if (contentRef.current) {
-      setWidth(contentRef.current.scrollWidth);
-    }
+    const interval = setInterval(() => setCurrent(prev => (prev + 1) % sponsors.length), 3000);
+    return () => clearInterval(interval);
+  }, [sponsors.length]);
+  useEffect(() => {
+    const measure = () => setWidth(contentRef.current?.scrollWidth ?? 0);
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
   }, [sponsors]);
-
   useEffect(() => {
-    if (containerRef.current && width) {
-      containerRef.current.style.setProperty('--loop-width', `${width + 5}px`);
-    }
+    containerRef.current?.style.setProperty('--loop-width', `${width + 24}px`);
   }, [width]);
-
-
-  const sp = [
-    { name: 'ReHabME', logo_url: rehab, website_url: 'https://www.instagram.com/rehabme.uae/', },
-    { name: 'Diddeniya', logo_url: diddeniya, website_url: 'https://diddeniya.com/' },
-    { name: 'Spiderplus', logo_url: spiderpluse, website_url: 'https://spiderplus.ae/' },
-    { name: 'Thambapanni', logo_url: thambapanni, website_url: 'https://thambapanni.com/' },
-    { name: 'Kibsons', logo_url: kibsons, website_url: 'https://kibsons.com/' },
-    { name: 'Fazaa', logo_url: fazza, website_url: 'https://Fazaa.ae/' },
-    { name: 'Gulf Sports', logo_url: Gulf, website_url: 'https://gulfsportz.com/' },
-    { name: 'McGettigan s', logo_url: Mcs, website_url: 'https://www.mcgettigans.com/' },
-    { name: 'noon', logo_url: noonLogo, website_url: 'https://www.noon.com/' },
-  ]
-
   useEffect(() => {
-    const fetchSponsors = async () => {
-      const { data } = await supabase
-        .from('sponsors')
-        .select('*')
-        .order('display_order', { ascending: true });
-
-      if (data) {
-        const mergedSponsors = [...data, ...sp];
-        setSponsors(mergedSponsors);
-      }
-    };
-
-    fetchSponsors();
+    let active = true;
+    supabase.from('sponsors').select('*').order('display_order').then(({ data }) => {
+      const used = new Set(partners.map(p => sponsorKey(p.name)));
+      const extra = (data ?? []).filter(sponsor => {
+        const key = sponsorKey(sponsor.name);
+        if (key.includes('rehab') || key.includes('noon') || key.includes('mahraj') || key.includes('corporatecapture') || used.has(key)) return false;
+        used.add(key);
+        return true;
+      });
+      if (active) setSponsors([...partners, ...extra]);
+    });
+    return () => { active = false; };
   }, []);
   return (
     <footer className="bg-[#0f1235] text-white">
@@ -87,8 +77,8 @@ export default function Footer() {
               >
                 <div ref={contentRef} className="flex gap-6">
                   {sponsors.map((s, i) => (
-                    <a key={i} href={sponsors[current].website_url || "#"} className="bg-white w-80 h-40 flex items-center justify-center flex-shrink-0">
-                      <img src={s.logo_url} className="w-full h-full object-contain p-3" />
+                    <a key={i} href={s.website_url || undefined} aria-label={s.name} className="bg-white w-80 h-40 flex items-center justify-center flex-shrink-0">
+                      <img src={s.logo_url} alt={s.name} className="w-full h-full object-contain p-3" />
                     </a>
                   ))}
                 </div>
@@ -96,8 +86,8 @@ export default function Footer() {
                 <div style={{ width: '1.5rem' }} />
                 <div className="flex gap-6">
                   {sponsors.map((s, i) => (
-                    <a key={`clone-${i}`} href={sponsors[current].website_url || "#"} className="bg-white w-80 h-40 flex items-center justify-center flex-shrink-0">
-                      <img src={s.logo_url} className="w-full h-full object-contain p-3" />
+                    <a key={`clone-${i}`} href={s.website_url || undefined} aria-label={s.name} className="bg-white w-80 h-40 flex items-center justify-center flex-shrink-0">
+                      <img src={s.logo_url} alt={s.name} className="w-full h-full object-contain p-3" />
                     </a>
                   ))}
                 </div>
@@ -106,14 +96,14 @@ export default function Footer() {
 
             <div className="md:hidden flex justify-center items-center h-40">
               <a
-                href={sponsors[current].website_url || "#"}
+                href={sponsors[current % sponsors.length].website_url || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-white w-64 h-40 flex items-center justify-center shadow-sm hover:shadow-lg transition-all"
               >
                 <img
-                  src={sponsors[current].logo_url}
-                  alt={sponsors[current].name}
+                  src={sponsors[current % sponsors.length].logo_url}
+                  alt={sponsors[current % sponsors.length].name}
                   className="w-full h-full object-contain p-3"
                 />
               </a>

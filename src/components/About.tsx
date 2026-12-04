@@ -5,6 +5,7 @@ import logoFull from '../images/logo-full.webp';
 import lg from '../images/logo-bg.webp';
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import type { Fixture } from '../lib/supabase';
 
 const formatDate = (dateString: string) => {
   return new Date(dateString).toLocaleDateString('en-GB', {
@@ -22,7 +23,7 @@ const formatTime = (dateString: string) => {
   });
 };
 
-export default function About({ upcomingFixtures }: any) {
+export default function About({ upcomingFixtures }: { upcomingFixtures: Fixture[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -44,18 +45,7 @@ export default function About({ upcomingFixtures }: any) {
       bio: 'Former Sri Lanka Rugby player and coach',
       image: dayan
     },
-    {
-      name: 'Bob Goodwin',
-      role: 'Coaching Director',
-      bio: 'Overseeing operations and coaching development',
-      image: 'https://qasvqrglwupcdqosogac.supabase.co/storage/v1/object/public/posts/bob-1.JPG'
-    },
-    {
-      name: 'Arshad Jamaldeen',
-      role: 'Sports Operations Director',
-      bio: 'Managing day-to-day sports operations',
-      image: arshad
-    },
+    { name: 'Arshad Jamaldeen', role: 'Coaching Director', bio: 'Coaching development', image: arshad },
   ];
   return (
     <div className="min-h-screen bg-gray-50">
@@ -86,7 +76,7 @@ export default function About({ upcomingFixtures }: any) {
                   Founded by <span className="font-semibold text-[#1a1f4e]">Dayan Diddeniya</span>, a former Sri Lanka Rugby player and coach, Dubai Tuskers RFC was established with a vision to create a premier rugby club in Dubai that embodies excellence, inclusivity, and unwavering community spirit.
                 </p>
                 <p>
-                  Our club has rapidly established itself as a formidable force in UAE rugby. We made history as the <span className="font-semibold text-[#1a1f4e]">first Sri Lankan alumni side</span> to compete in the prestigious Emirates Dubai Rugby 7s tournament, where we proudly captured the <span className="font-semibold text-[#1a1f4e]">Gulf Men's Social Plate Championship in 2024</span>.
+                  Our club has rapidly established itself as a formidable force in UAE rugby. We made history as the <span className="font-semibold text-[#1a1f4e]">first Sri Lankan alumni side</span> to compete in the prestigious Emirates Dubai Rugby 7s tournament, where we proudly captured the <span className="font-semibold text-[#1a1f4e]">Gulf Men's Social Plate Championship in 2024</span>, Gulf Men’s Open Bowl Runner Up in 2025, and Gulf Men's Social Bowl Championship in 2026.
                 </p>
                 <p>
                   At Dubai Tuskers RFC, we're committed to developing more than just skilled athletes. We cultivate well-rounded individuals who embody the core values of teamwork, respect, discipline, and sportsmanship both on and off the field.
@@ -106,7 +96,7 @@ export default function About({ upcomingFixtures }: any) {
             <div className="w-24 h-1.5 bg-[#f5a623] mx-auto rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {leadership.map((member, index) => (
               <div
                 key={index}
@@ -145,7 +135,22 @@ export default function About({ upcomingFixtures }: any) {
             </p>
           </div>
 
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="group relative bg-gradient-to-br from-[#1a1f4e] to-[#2a2f5e] rounded-2xl shadow-xl p-8 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#f5a623] rounded-full blur-3xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
+              <div className="relative z-10">
+                <div className="bg-[#f5a623] text-[#1a1f4e] rounded-2xl w-16 h-16 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <Trophy className="h-8 w-8" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  Emirates Dubai Rugby 7s Champions 2026
+                </h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Won the Gulf Men’s Social Bowl at Emirates Dubai Rugby 7s 2026, completing three knockout victories with a 21–12 win in the final.
+                </p>
+              </div>
+            </div>
+
             <div className="group relative bg-gradient-to-br from-[#1a1f4e] to-[#2a2f5e] rounded-2xl shadow-xl p-8 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#f5a623] rounded-full blur-3xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
               <div className="relative z-10">
@@ -171,7 +176,7 @@ export default function About({ upcomingFixtures }: any) {
                   Emirates Dubai Rugby 7s Runner-Up 2025
                 </h3>
                 <p className="text-gray-300 leading-relaxed">
-                  Became the Gulf Men’s Open Plate finalist at the prestigious Emirates Dubai Rugby 7s tournament, showcasing our team’s exceptional skill and determination.
+                  Became the Gulf Men’s Open Bowl runner-up at the prestigious Emirates Dubai Rugby 7s tournament, showcasing our team’s exceptional skill and determination.
                 </p>
               </div>
             </div>
@@ -196,9 +201,9 @@ export default function About({ upcomingFixtures }: any) {
             className="flex transition-transform duration-500 ease-in-out"
             style={{ transform: `translateX(-${currentIndex * 100}%)` }}
           >
-            {upcomingFixtures.map((match: any, i: number) => (
+            {upcomingFixtures.map((match, i) => (
               <div key={`mob-${i}`} className="w-full flex-shrink-0 px-4">
-                <FixtureCard i={`${i}`} match={match} isMobile={true} />
+                <FixtureCard match={match} />
               </div>
             ))}
           </div>
@@ -219,12 +224,12 @@ export default function About({ upcomingFixtures }: any) {
         <div className="hidden md:block overflow-hidden py-10 w-full relative">
           <div className="flex w-max animate-fixture-scroll hover:pause">
             <div className="flex gap-6 px-3">
-              {upcomingFixtures.map((match: any, i: number) => (
+              {upcomingFixtures.map((match, i) => (
                 <FixtureCard key={`original-${i}`} match={match} />
               ))}
             </div>
             <div className="flex gap-6 px-3">
-              {upcomingFixtures.map((match: any, i: number) => (
+              {upcomingFixtures.map((match, i) => (
                 <FixtureCard key={`copy-${i}`} match={match} />
               ))}
             </div>
@@ -235,7 +240,7 @@ export default function About({ upcomingFixtures }: any) {
   );
 }
 
-const FixtureCard = ({ match }: { match: any }) => {
+const FixtureCard = ({ match }: { match: Fixture }) => {
   return (
     <Link
       to={`/match/${match.id}`}

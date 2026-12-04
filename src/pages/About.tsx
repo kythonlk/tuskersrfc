@@ -8,6 +8,7 @@ import tb20242 from '../images/2024t2.jpg';
 
 export default function TuskersHistory() {
   const leaders = [
+    { year: '2026', captain: 'Dulara Danusha', viceCaptain: 'Dinusha Lakshitha', image: '/images/teams/captain-2026.webp', captainRole: 'Dubai 7s Captain 2026' },
     {
       year: '2023',
       captain: 'Dayan Diddeniya',
@@ -29,7 +30,7 @@ export default function TuskersHistory() {
       image: t2025,
       captainRole: 'Dubai 7s Captain 2025'
     }
-  ];
+  ].sort((a, b) => Number(b.year) - Number(a.year));
 
   return (
     <div className="w-full overflow-hidden">
@@ -99,30 +100,38 @@ export default function TuskersHistory() {
       >
         <div className="space-y-16">
 
-          {/* 2023 */}
+          <section aria-labelledby="history-2026">
+            <div className="flex flex-wrap items-center gap-4 mb-6"><span className="px-6 py-3 rounded-full bg-[#f5a623] text-[#1a1f4e] font-bold text-2xl">2026</span><h3 id="history-2026" className="text-2xl md:text-3xl font-bold text-[#f5a623]">Gulf Men’s Social Bowl Champions</h3></div>
+            <div className="p-4 md:p-8 border-2 border-[#f5a623] bg-[#2a2f5e] space-y-6">
+              <p className="text-white text-lg">Dubai Tuskers RFC were crowned Gulf Men’s Social Bowl Champions at Emirates Dubai Rugby 7s 2026, winning the final 21–12.</p>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="border-2 border-[#f5a623] rounded-xl p-6 bg-white/5"><p className="font-bold text-xl mb-2 text-[#f5a623]">Captain</p><p className="text-white text-2xl font-semibold">Dulara Danusha</p></div>
+                <div className="border-2 border-[#f5a623] rounded-xl p-6 bg-white/5"><p className="font-bold text-xl mb-2 text-[#f5a623]">Vice Captain</p><p className="text-white text-2xl font-semibold">Dinusha Lakshitha</p></div>
+              </div>
+              <img src="/images/teams/squad-2026.webp" alt="Dubai Tuskers RFC 2026 team" className="w-full h-auto border-2 border-[#f5a623]" />
+            </div>
+          </section>
+
+          {/* 2025 */}
           <div>
             <div className="flex items-center gap-4 mb-6">
               <div
                 className="px-6 py-3 rounded-full font-bold text-xl md:text-2xl shadow-lg"
                 style={{ backgroundColor: '#f5a623', color: '#1a1f4e' }}
               >
-                2023
+                2025
               </div>
-              <h3
-                className="text-2xl md:text-3xl font-bold"
-                style={{ color: '#f5a623' }}
-              >
-                A Historic Debut
+              <h3 className="text-3xl font-bold" style={{ color: '#f5a623' }}>
+                A New Chapter
               </h3>
             </div>
 
             <div
-              className="p-2 md:p-8 md:border-2 space-y-6"
+              className="p-6 md:p-8 border-2 space-y-6"
               style={{ backgroundColor: '#2a2f5e', borderColor: '#f5a623' }}
             >
-              <p className="text-white text-lg p-2">
-                Dubai Tuskers made history as the first Sri Lankan alumni side to compete at the
-                Emirates Dubai Rugby Sevens.
+              <p className="text-white text-lg">
+                Gulf Men’s Open Bowl Finalist
               </p>
               <div className="grid md:grid-cols-2 gap-4">
                 <div
@@ -130,7 +139,7 @@ export default function TuskersHistory() {
                   style={{ borderColor: '#f5a623' }}
                 >
                   <p className="font-bold text-xl mb-2" style={{ color: '#f5a623' }}>Captain</p>
-                  <p className="text-white text-2xl font-semibold">Dayan Diddeniya</p>
+                  <p className="text-white text-2xl font-semibold">Arshad Jamaldeen</p>
                 </div>
 
                 <div
@@ -138,18 +147,17 @@ export default function TuskersHistory() {
                   style={{ borderColor: '#f5a623' }}
                 >
                   <p className="font-bold text-xl mb-2" style={{ color: '#f5a623' }}>Vice Captain</p>
-                  <p className="text-white text-2xl font-semibold">Arshad Jamaldeen</p>
+                  <p className="text-white text-2xl font-semibold">Dulara Danusha</p>
                 </div>
               </div>
 
               <img
-                src={tb2023}
+                src={"https://qasvqrglwupcdqosogac.supabase.co/storage/v1/object/public/posts/2025-banner.webp"}
                 className="w-full object-cover border-2 shadow-lg"
                 style={{ borderColor: '#f5a623' }}
               />
             </div>
           </div>
-
           {/* 2024 */}
           <div>
             <div className="flex items-center gap-4 mb-6">
@@ -204,26 +212,30 @@ export default function TuskersHistory() {
             </div>
           </div>
 
-          {/* 2025 */}
+          {/* 2023 */}
           <div>
             <div className="flex items-center gap-4 mb-6">
               <div
                 className="px-6 py-3 rounded-full font-bold text-xl md:text-2xl shadow-lg"
                 style={{ backgroundColor: '#f5a623', color: '#1a1f4e' }}
               >
-                2025
+                2023
               </div>
-              <h3 className="text-3xl font-bold" style={{ color: '#f5a623' }}>
-                A New Chapter
+              <h3
+                className="text-2xl md:text-3xl font-bold"
+                style={{ color: '#f5a623' }}
+              >
+                A Historic Debut
               </h3>
             </div>
 
             <div
-              className="p-6 md:p-8 border-2 space-y-6"
+              className="p-2 md:p-8 md:border-2 space-y-6"
               style={{ backgroundColor: '#2a2f5e', borderColor: '#f5a623' }}
             >
-              <p className="text-white text-lg">
-                Gulf Men’s Open Bowl Finalist
+              <p className="text-white text-lg p-2">
+                Dubai Tuskers made history as the first Sri Lankan alumni side to compete at the
+                Emirates Dubai Rugby Sevens.
               </p>
               <div className="grid md:grid-cols-2 gap-4">
                 <div
@@ -231,7 +243,7 @@ export default function TuskersHistory() {
                   style={{ borderColor: '#f5a623' }}
                 >
                   <p className="font-bold text-xl mb-2" style={{ color: '#f5a623' }}>Captain</p>
-                  <p className="text-white text-2xl font-semibold">Arshad Jamaldeen</p>
+                  <p className="text-white text-2xl font-semibold">Dayan Diddeniya</p>
                 </div>
 
                 <div
@@ -239,17 +251,18 @@ export default function TuskersHistory() {
                   style={{ borderColor: '#f5a623' }}
                 >
                   <p className="font-bold text-xl mb-2" style={{ color: '#f5a623' }}>Vice Captain</p>
-                  <p className="text-white text-2xl font-semibold">Dulara Danusha</p>
+                  <p className="text-white text-2xl font-semibold">Arshad Jamaldeen</p>
                 </div>
               </div>
 
               <img
-                src={"https://qasvqrglwupcdqosogac.supabase.co/storage/v1/object/public/posts/2025-banner.webp"}
+                src={tb2023}
                 className="w-full object-cover border-2 shadow-lg"
                 style={{ borderColor: '#f5a623' }}
               />
             </div>
           </div>
+
 
         </div>
       </div>
@@ -264,7 +277,7 @@ export default function TuskersHistory() {
           <div className="h-1 w-32 mx-auto mt-6" style={{ backgroundColor: '#f5a623' }} />
         </div>
 
-        <div className="grid md:grid-cols-3 gap-12 mb-8 mx-10">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
           {leaders.map((leader, idx) => (
             <div key={idx} className="rounded-2xl overflow-hidden border-2"
               style={{ backgroundColor: '#2a2f5e', borderColor: '#f5a623' }}
@@ -272,7 +285,7 @@ export default function TuskersHistory() {
               <img
                 src={leader.image}
                 alt={leader.captain}
-                className="w-full h-[24em] md:h-[40em] object-cover"
+                className="w-full h-96 object-top object-cover"
               />
               <div className="p-6 space-y-2">
                 <div

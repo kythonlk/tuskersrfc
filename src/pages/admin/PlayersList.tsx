@@ -1,3 +1,4 @@
+import { playerSeasonLabel } from '../../lib/playerSeasons';
 import { useEffect, useState } from 'react';
 import { supabase, type Player } from '../../lib/supabase';
 import { Link } from 'react-router-dom';
@@ -38,7 +39,7 @@ export default function PlayersList() {
 
     const filteredPlayers = players.filter(player =>
         player.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        player.team.toLowerCase().includes(searchTerm.toLowerCase())
+        playerSeasonLabel(player.team).toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     return (
@@ -91,7 +92,7 @@ export default function PlayersList() {
                                 <div>
                                     <h3 className="text-lg font-bold text-[#1a1f4e]">{player.name}</h3>
                                     <p className="text-sm text-[#f5a623] font-semibold">{player.position}</p>
-                                    <p className="text-xs text-gray-500 capitalize">{player.team} Team</p>
+                                    <p className="text-xs text-gray-500 capitalize">{playerSeasonLabel(player.team)}</p>
                                 </div>
                             </div>
 

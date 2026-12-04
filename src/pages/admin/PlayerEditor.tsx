@@ -1,3 +1,4 @@
+import { playerSquad, seasonTeam } from '../../lib/playerSeasons';
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
@@ -16,6 +17,7 @@ export default function PlayerEditor() {
     const [position, setPosition] = useState('');
     const [jerseyNumber, setJerseyNumber] = useState<string>('');
     const [team, setTeam] = useState('senior');
+    const [season, setSeason] = useState(2026);
     const [bio, setBio] = useState('');
     const [photoUrl, setPhotoUrl] = useState('');
     const [uploading, setUploading] = useState(false);
@@ -66,7 +68,8 @@ export default function PlayerEditor() {
             setName(data.name);
             setPosition(data.position);
             setJerseyNumber(data.jersey_number !== null ? data.jersey_number.toString() : '');
-            setTeam(data.team);
+            setTeam(playerSquad(data.team).team);
+            setSeason(playerSquad(data.team).year);
             setBio(data.bio || '');
             setPhotoUrl(data.photo_url || '');
         }
@@ -82,7 +85,7 @@ export default function PlayerEditor() {
                 name,
                 position,
                 jersey_number: jerseyNumber === '' ? null : parseInt(jerseyNumber),
-                team,
+                team: seasonTeam(team, season),
                 bio,
                 photo_url: photoUrl
             };
@@ -162,6 +165,11 @@ export default function PlayerEditor() {
                                 <option value="development">Senior Mens Team (Development)</option>
                                 <option value="touch">Touch Rugby</option>
                             </select>
+                        </div>
+
+                        <div>
+                            <label htmlFor="player-season" className="block text-sm font-semibold text-gray-700 mb-1">Season / Year</label>
+                            <input id="player-season" type="number" required min="2023" max="2099" value={season} onChange={event => setSeason(Number(event.target.value))} className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#f5a623] outline-none" />
                         </div>
 
                         <div>
@@ -247,7 +255,7 @@ export default function PlayerEditor() {
                     </button>
                     <button
                         type="submit"
-                        disabled={saving}
+                        disabled={saving || uploading}
                         className="px-8 py-3 rounded-xl bg-[#1a1f4e] text-white font-bold hover:bg-[#2a2f5e] transition-colors shadow-lg flex items-center gap-2"
                     >
                         {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}

@@ -60,6 +60,7 @@ export type Player = {
 };
 
 export type GalleryItem = {
+  album_title?: string;
   id: string;
   title: string;
   image_url: string;

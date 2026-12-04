@@ -12,7 +12,8 @@ import {
   Trophy,
   User,
   FileText,
-  ShoppingBag
+  ShoppingBag,
+  Images
 } from 'lucide-react';
 
 export default function AdminLayout() {
@@ -62,6 +63,7 @@ export default function AdminLayout() {
     { name: "Fixtures", path: "/admin/fixtures", icon: Trophy },
     { name: "News", path: "/admin/news", icon: Newspaper },
     { name: "Players", path: "/admin/players", icon: User },
+    { name: "Gallery Albums", path: "/admin/gallery", icon: Images },
     { name: "Medical", path: "/admin/medical", icon: FileText },
     { name: "Submissions", path: "/admin/submissions", icon: FileText },
     { name: "Shop", path: "/admin/products", icon: ShoppingBag },

@@ -130,39 +130,9 @@ export default function Contact() {
                 </div>
 
                 <div className="bg-white rounded-xl shadow-lg p-6">
-                  <h3 className="text-lg font-bold text-[#1a1f4e] mb-1">
-                    Chamara Dabare
-                  </h3>
-                  <p className="text-[#f5a623] font-semibold mb-2">
-                    Chief Executive Officer
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    Strategic leadership and operations
-                  </p>
-                </div>
-
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                  <h3 className="text-lg font-bold text-[#1a1f4e] mb-1">
-                    Bob Goodwin
-                  </h3>
-                  <p className="text-[#f5a623] font-semibold mb-2">
-                    Coaching Director
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    coaching development
-                  </p>
-                </div>
-
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                  <h3 className="text-lg font-bold text-[#1a1f4e] mb-1">
-                    Arshad Jamaldeen
-                  </h3>
-                  <p className="text-[#f5a623] font-semibold mb-2">
-                    Sports Operations Director
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    Day-to-day sports operations
-                  </p>
+                  <h3 className="text-lg font-bold text-[#1a1f4e] mb-1">Arshad Jamaldeen</h3>
+                  <p className="text-[#f5a623] font-semibold mb-2">Coaching Director</p>
+                  <p className="text-sm text-gray-600">Coaching development</p>
                 </div>
               </div>
             </div>

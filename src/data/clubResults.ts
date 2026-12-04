@@ -14,7 +14,7 @@ export const championshipResults: Fixture[] = [
     "date_label": "2026 tournament",
     "venue": "The 7s Stadium",
     "home_team_logo": "/logo.webp",
-    "away_team_logo": "/images/news/rugby-team.svg",
+    "away_team_logo": "/images/teams/kerry.webp",
     "created_at": "2026-12-01T12:00:00Z"
   },
   {
@@ -29,7 +29,7 @@ export const championshipResults: Fixture[] = [
     "date_label": "2026 tournament",
     "venue": "The 7s Stadium",
     "home_team_logo": "/logo.webp",
-    "away_team_logo": "/images/news/rugby-team.svg",
+    "away_team_logo": "/images/teams/dragons.webp",
     "created_at": "2026-12-01T12:00:00Z"
   },
   {
@@ -44,7 +44,7 @@ export const championshipResults: Fixture[] = [
     "date_label": "2026 tournament",
     "venue": "The 7s Stadium",
     "home_team_logo": "/logo.webp",
-    "away_team_logo": "/images/news/rugby-team.svg",
+    "away_team_logo": "/images/teams/mrfc.webp",
     "created_at": "2026-12-01T12:00:00Z"
   },
   {
@@ -59,7 +59,7 @@ export const championshipResults: Fixture[] = [
     "date_label": "2026 tournament",
     "venue": "The 7s Stadium",
     "home_team_logo": "/logo.webp",
-    "away_team_logo": "/images/news/rugby-team.svg",
+    "away_team_logo": "/images/teams/riyadh.webp",
     "created_at": "2026-12-01T12:00:00Z"
   },
   {
@@ -74,7 +74,7 @@ export const championshipResults: Fixture[] = [
     "date_label": "2026 tournament",
     "venue": "The 7s Stadium",
     "home_team_logo": "/logo.webp",
-    "away_team_logo": "/images/news/rugby-team.svg",
+    "away_team_logo": "/images/teams/knights.webp",
     "created_at": "2026-12-01T12:00:00Z"
   },
   {
@@ -104,7 +104,7 @@ export const championshipResults: Fixture[] = [
     "date_label": "2026 tournament",
     "venue": "The 7s Stadium",
     "home_team_logo": "/logo.webp",
-    "away_team_logo": "/images/news/rugby-team.svg",
+    "away_team_logo": "/images/teams/bahrain.webp",
     "created_at": "2026-12-01T12:00:00Z"
   }
 ];

@@ -1,3 +1,4 @@
+import { playerSquad } from '../lib/playerSeasons';
 import { useEffect, useState } from 'react';
 import { User } from 'lucide-react';
 import { supabase, type Player } from '../lib/supabase';
@@ -6,26 +7,20 @@ export default function Players() {
   const [players, setPlayers] = useState<Player[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedTeam, setSelectedTeam] = useState<string>('all');
+  const [selectedYear, setSelectedYear] = useState('2026');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     const fetchPlayers = async () => {
       setLoading(true);
-      let query = supabase.from('players').select('*').order('jersey_number');
-
-      if (selectedTeam !== 'all') {
-        query = query.eq('team', selectedTeam);
-      }
-
-      const { data } = await query;
-
-      if (data) {
-        setPlayers(data);
-      }
+      const { data, error: fetchError } = await supabase.from('players').select('*').order('jersey_number');
+      if (fetchError) setError('Unable to load players. Please try again.');
+      else setPlayers(data ?? []);
       setLoading(false);
     };
 
     fetchPlayers();
-  }, [selectedTeam]);
+  }, []);
 
   const teams = [
     { value: 'all', label: 'All Players' },
@@ -33,6 +28,12 @@ export default function Players() {
     { value: 'development', label: 'Senior Mens Team' },
     { value: 'touch', label: 'Touch Rugby' },
   ];
+
+  const years = [...new Set([2026, 2025, ...players.map(player => playerSquad(player.team).year)])].sort((a, b) => b - a);
+  const visiblePlayers = players.filter(player => {
+    const squad = playerSquad(player.team);
+    return (selectedTeam === 'all' || squad.team === selectedTeam) && (selectedYear === 'all' || String(squad.year) === selectedYear);
+  });
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -50,8 +51,14 @@ export default function Players() {
 
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="mb-8 flex justify-center">
-            <div className="bg-white rounded-lg shadow-md p-1 inline-flex gap-2">
+          <div className="mb-8 flex flex-wrap gap-4 justify-center items-center">
+            <label className="flex items-center gap-3 font-semibold text-[#1a1f4e]">Season
+              <select aria-label="Player season" value={selectedYear} onChange={event => setSelectedYear(event.target.value)} className="bg-white rounded-lg border border-gray-300 px-4 py-3">
+                {years.map(year => <option key={year} value={year}>{year}</option>)}
+                <option value="all">All years</option>
+              </select>
+            </label>
+            <div className="bg-white rounded-lg shadow-md p-1 inline-flex flex-wrap justify-center gap-2">
               {teams.map((team) => (
                 <button
                   key={team.value}
@@ -67,14 +74,15 @@ export default function Players() {
             </div>
           </div>
 
+          {error && <p role="alert" className="text-center text-red-700 mb-6">{error}</p>}
           {loading ? (
             <div className="text-center py-12">
               <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1a1f4e]"></div>
               <p className="mt-4 text-gray-600">Loading players...</p>
             </div>
-          ) : players.length > 0 ? (
+          ) : visiblePlayers.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-              {players.map((player) => (
+              {visiblePlayers.map((player) => (
                 <div
                   key={player.id}
                   className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2"
@@ -117,7 +125,7 @@ export default function Players() {
             <div className="text-center py-12">
               <User className="h-16 w-16 text-gray-400 mx-auto mb-4" />
               <p className="text-gray-600 text-lg">
-                No players found in this category
+                No players added for this season yet. Choose another year to view past squads.
               </p>
             </div>
           )}

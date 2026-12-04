@@ -49,6 +49,7 @@ import EventSubmissionsList from './pages/admin/EventSubmissionsList';
 import ProductsList from './pages/admin/ProductsList';
 import ProductEditor from './pages/admin/ProductEditor';
 import AdminRoute from './components/AdminRoute';
+import GalleryManager from './pages/admin/GalleryManager';
 
 const Wrapper = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
@@ -68,7 +69,7 @@ function App() {
         <Wrapper>
           <div className="min-h-screen flex flex-col font-rajdhani">
             <Header />
-            <main className="flex-grow pt-20">
+            <main className="flex-grow pt-[120px] sm:pt-[130px]">
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
@@ -111,6 +112,7 @@ function App() {
                     <Route path="news" element={<NewsList />} />
                     <Route path="news/new" element={<NewsEditor />} />
                     <Route path="news/:id" element={<NewsEditor />} />
+                    <Route path="gallery" element={<GalleryManager />} />
                     <Route path="players" element={<PlayersList />} />
                     <Route path="players/new" element={<PlayerEditor />} />
                     <Route path="players/:id" element={<PlayerEditor />} />
