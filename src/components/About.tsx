@@ -2,7 +2,6 @@ import arshad from '../images/jama-2025.webp';
 import dayan from '../images/dayan-2025.webp';
 import { Calendar, MapPin, Trophy } from 'lucide-react';
 import logoFull from '../images/logo-full.webp';
-import lg from '../images/logo-bg.webp';
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import type { Fixture } from '../lib/supabase';
@@ -248,7 +247,7 @@ const FixtureCard = ({ match }: { match: Fixture }) => {
     >
       <div className="flex items-center justify-between mb-6">
         <div className="flex flex-col items-center gap-3 w-1/2">
-          <img src={match.home_team_logo || lg} className="w-20 h-20 object-contain" alt="Home" />
+          <img src={match.home_team_logo || '/images/teams/tuskers-mark.webp'} className="w-20 h-20 object-contain" alt="Home" />
           <span className="text-lg text-white font-semibold uppercase text-center truncate w-full">
             {match.home_team}
           </span>

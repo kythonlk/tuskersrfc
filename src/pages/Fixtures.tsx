@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 import { supabase, type Fixture } from '../lib/supabase';
 import { Link } from 'react-router-dom';
-import lg from '../images/logo-bg.webp';
 
 export default function Fixtures() {
   const [fixtures, setFixtures] = useState<Fixture[]>([]);
@@ -108,7 +107,7 @@ export default function Fixtures() {
                   <div className="flex flex-row md:grid md:grid-cols-3 gap-8 items-center justify-center mb-8">
                     <div className="flex flex-col items-center gap-3">
                       <img
-                        src={lg}
+                        src="/images/teams/tuskers-mark.webp"
                         alt={fixture.home_team}
                         className="w-24 h-24 object-contain"
                       />
