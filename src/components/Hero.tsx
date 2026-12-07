@@ -15,6 +15,7 @@ export default function HeroWithMembership() {
     { img: '/images/banners/slide-5.webp', title: 'Our Sponsors & Partners', subtitle: 'Thank you for supporting the Tuskers family', link: '/sponsorship', cta: 'Partner With Us' },
     { img: '/images/banners/slide-6.webp', title: 'Train With the Tuskers', subtitle: 'Senior Men • Senior Women • Touch Rugby', link: '/membership', cta: 'Become a Member' },
     { img: '/images/banners/slide-7.webp', title: 'One Team. One Dream. One Family.', subtitle: 'Join the Tuskers rugby family', link: '/membership', cta: 'Become a Member' },
+    { img: '/images/banners/slide-8.webp', title: 'Gulf Men’s Social Plate Champions 2024', subtitle: 'Emirates Dubai Rugby 7s', link: '/about', cta: 'Our History' },
   ];
 
   const mem = [

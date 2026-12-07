@@ -122,7 +122,7 @@ export default function Sponsorship() {
       <section className="bg-gradient-to-br from-[#1a1f4e] to-[#2a2f5e] text-white py-20">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold text-center my-6">
-            Sponsorship Opportunities for 2026
+            Sponsorship Opportunities for 2027
           </h1>
           <p className="text-xl text-center text-gray-300 max-w-3xl mx-auto mt-4">
             Partner with Dubai Tuskers RFC and be part of our growing success story

@@ -44,8 +44,8 @@ test('six supplied opponent logos map to the correct 2026 scores', async () => {
     await fs.access(new URL(`../public${match.away_team_logo}`, import.meta.url));
   }
 });
-test('all seven replacement banners are shipped', async () => {
-  for (let i = 1; i <= 7; i++) await fs.access(new URL(`../public/images/banners/slide-${i}.webp`, import.meta.url));
+test('all eight homepage banners are shipped', async () => {
+  for (let i = 1; i <= 8; i++) await fs.access(new URL(`../public/images/banners/slide-${i}.webp`, import.meta.url));
 });
 test('server albums merge with old gallery photos, apply renames and hide removed photos', () => {
   const old = [{ id: 'old', category: 'training', created_at: '2025-01-01T00:00:00Z' }];
